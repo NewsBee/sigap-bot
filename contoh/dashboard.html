@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGAP Bot · Pratinjau dashboard DED</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#142b41;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#102f46;color:white}
+main,.bar{width:min(1160px,93%);margin:auto}
+.bar,.row,nav{display:flex;align-items:center;gap:12px}
+.bar{padding:18px 0}.bar b{font-size:19px}.bar span{margin-left:auto;color:#b9e7e0;font-size:13px}
+.row{justify-content:space-between;flex-wrap:wrap}
+h1{font-size:29px;letter-spacing:-.8px;margin:0}h2{font-size:19px;margin:0 0 4px}
+p{margin:4px 0 12px;color:#53687a}main{padding:32px 0}
+button,input,a{font:inherit}button,a{cursor:pointer;color:#006d65;font-weight:600}
+button,input{background:white;border:1px solid #cfdae2;padding:10px 15px;border-radius:8px}
+button:hover{background:#edf8f6}.primary{background:#00776d;color:white;border-color:#00776d}.primary:hover{background:#005f56}
+nav{border-bottom:1px solid #dae2e7;margin:16px 0 20px}
+nav button{border:0;border-bottom:3px solid transparent;background:none;color:#607182;border-radius:0}
+nav button[aria-pressed=true]{color:#006d65;border-color:#00776d}
+.grid{display:grid;grid-template-columns:minmax(280px,36%) 1fr;gap:20px;align-items:start}
+section{border:1px solid #dce4ea;border-radius:13px;background:white;overflow:hidden;box-shadow:0 2px 5px #0b304406}
+section>div,.pad{padding:20px}input{width:100%}
+#list{padding:0}.job{display:block;text-align:left;border:0;border-top:1px solid #e5ebef;width:100%;padding:18px 20px;color:inherit;border-radius:0}
+.job[aria-pressed=true]{background:#ebf7f5;box-shadow:inset 4px 0 #00776d}
+small{font-size:13px;display:block;color:#587086;font-weight:400;margin:4px 0 10px}
+.badge{font-size:12px;padding:4px 9px;color:#006c58;background:#d4f2e6;border-radius:5px;font-weight:600}
+.warn{color:#935300;background:#fff0d6}.skip{color:#435e75;background:#e4ebf3}
+.money{font-size:25px;font-weight:650;letter-spacing:-.5px}
+details{border-top:1px solid #dde6ed}summary{cursor:pointer;font-weight:600;padding:14px 20px}
+summary:hover{background:#f7fafc}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:9px 18px;border-top:1px solid #edf1f5}td:last-child,th:last-child{text-align:right}
+th{background:#f5f8fa;color:#53687a;font-weight:500}.scroll{overflow:auto}
+.foot{border-top:1px solid #dae3ea;background:#fafcfd}.foot p{font-size:13px;margin:0}
+dialog{max-width:min(460px,92vw);padding:25px;border:none;border-radius:14px;color:inherit}dialog::backdrop{background:#0b233e80}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.bar span{max-width:49%;text-align:right}main{padding:18px 0}td,th{font-size:13px;padding:8px}h1{font-size:24px}}
+</style>
+<header><div class="bar">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#52d6c4" d="M16 1Q4 14 4 20a12 12 0 0 0 24 0Q28 14 16 1"/><path d="m10 19 4 4 8-9" stroke="#102f46" stroke-width="3" fill="none"/></svg>
+<b>SIGAP Bot</b><span>Pratinjau lokal · Data contoh</span>
+</div></header>
+<main>
+<div class="row"><div><h1>Pengajuan DED</h1><p>Periksa hasil pembacaan BOQ sebelum mengisi SIGAP.</p></div>
+<button id="reset">Ulangi simulasi</button></div>
+<nav><button id="pending">Antrean</button><button id="past">Riwayat</button></nav>
+<div class="grid">
+<section><div><input id="search" type="search" placeholder="Cari SPK atau pekerjaan" aria-label="Cari SPK atau pekerjaan"></div><div id="list"></div></section>
+<section id="info" aria-live="polite"></section>
+</div>
+</main>
+<dialog id="confirm">
+<h2>Periksa draf di SIGAP</h2>
+<p>Pada versi terhubung, bot membuka Chromium di komputer ini. Kamu login, memeriksa draf, lalu menekan Simpan di SIGAP.</p>
+<p>Simulasi ini hanya memindahkan contoh ke Riwayat di halaman ini. Tidak ada data yang dikirim.</p>
+<div class="row"><button id="back">Kembali</button><button id="finish" class="primary">Simulasikan selesai</button></div>
+</dialog>
+<script>
+const el=id=>document.getElementById(id)
+const jobs=[
+  {title:'Pekerjaan Test Hole & PE-Nisasi',id:'000/SPK-SWA/CONTOH/XII-000/2026',status:'Siap diperiksa',location:'Jl. Contoh · Gang 4 dan Gang 8'},
+  {title:'Perbaikan Pipa Bocor PVC Ø 50 MM',id:'001/SPK-SWA/CONTOH/XII-001/2026',status:'Perlu diperiksa',style:'warn',note:'Jumlah baris tercetak Rp694.913,80. Subtotal PDF Rp694.813,80. Selisih Rp100,00 melebihi toleransi Rp0,01. Periksa kembali tabel sumber.'},
+  {title:'Pindah Meteran Induk',id:'002/SPK-SWA/CONTOH/XII-002/2026',status:'Dilewati',style:'skip',note:'SPK berstatus Belum Verif. Bot hanya mengisi SPK berstatus Belum DED.',past:true}
+]
+const groups=[
+  ['A · Persiapan',[['Mobilisasi alat dan bahan','1 ls','250.000'],['Pompa + genset','1 ls','100.000'],['Laporan dan dokumentasi','1 ls','150.000']]],
+  ['B1 · Test Hole',[['Pekerjaan Test Hole','1 unit','471.581,79']]],
+  ['C1 · Pengadaan pipa dan aksesori',[['Clamp Saddle Ø50 (63) x 3/4" PE','1 buah','0'],['Elbow Male Ø25 x 3/4" PE','1 buah','0'],['Pipa Ø25 (3/4") PE','5 meter','0'],['Elbow Push On 90° Ø25 X 25 PE','1 buah','0'],['Angel Lockable Valve Ø3/4" x 25 PE','1 buah','0']]],
+  ['C2 · Pemasangan aksesori',[['PE-Nisasi (SA. 0000002)','1 unit','100.000']]]
+]
+let past=false,selected=jobs[0]
+function render(){
+  const q=el('search').value.trim().toLowerCase()
+  const active=jobs.filter(j=>!!j.past===past&&(j.id+' '+j.title).toLowerCase().includes(q))
+  if(!active.includes(selected))selected=active[0]
+  for(const [id,history,title] of [['pending',false,'Antrean'],['past',true,'Riwayat']]){
+    el(id).setAttribute('aria-pressed',past===history)
+    el(id).textContent=title+' · '+jobs.filter(j=>!!j.past===history).length
+  }
+  el('list').replaceChildren()
+  for(const j of active){
+    const b=document.createElement('button')
+    b.className='job'
+    b.setAttribute('aria-pressed',j===selected)
+    b.innerHTML=j.title+'<small>'+j.id+'</small><span class="badge '+(j.style||'')+'">'+j.status+'</span>'
+    b.onclick=()=>{selected=j;render()}
+    el('list').append(b)
+  }
+  const j=selected
+  if(!j){el('info').innerHTML='<div>Tidak ada dokumen yang cocok.</div>';return}
+  el('info').innerHTML='<div><h2>'+j.title+'</h2><small>'+j.id+'</small>'+
+    (j.note?'<p>'+j.note+'</p></div>':'<p>'+j.location+'</p><div class="row"><div><small>Total PDF setelah pembulatan</small><div class="money">Rp1.189.455</div></div><a href="BOQ-Contoh-PE-Nisasi.pdf" target="_blank" rel="noopener">Buka PDF contoh ↗</a></div></div>'+
+    groups.map(([label,items],i)=>'<details '+(i>=2?'open':'')+'><summary>'+label+' · '+items.length+' baris</summary><div class="scroll"><table><thead><tr><th>Uraian</th><th>Volume</th><th>Jumlah (Rp)</th></tr></thead><tbody>'+items.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>').join('')+
+    '<div class="row foot"><p>'+ (past?'Simulasi selesai':'Mode simulasi · Tidak terhubung ke SIGAP')+'</p>'+(past?'':'<button id="run" class="primary">Simulasikan pengisian →</button>')+'</div>')
+  if(el('run'))el('run').onclick=()=>el('confirm').showModal()
+}
+function tab(toHistory){past=toHistory;el('search').value='';render()}
+el('search').oninput=render
+el('past').onclick=()=>tab(true)
+el('pending').onclick=()=>tab(false)
+el('back').onclick=()=>el('confirm').close()
+el('finish').onclick=()=>{el('confirm').close();selected.past=true;selected.status='Selesai (simulasi)';tab(true)}
+el('reset').onclick=()=>{selected=jobs[0];selected.past=false;selected.status='Siap diperiksa';tab(false)}
+render()
+</script>
+</html>

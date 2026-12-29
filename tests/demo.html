@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><title>Simulasi DED • Lokal</title>
+<style>
+body{margin:0;background:#f1f5fa;color:#163754;font:15px/1.5 system-ui}
+header{padding:15px 5%;background:#13385c;color:#fff;border-bottom:4px solid #24b8a7}
+main{max-width:1150px;margin:2em auto;padding:0 3%}
+section{border:1px solid #d8e1ef;background:white;padding:20px;border-radius:10px;margin:15px 0;overflow:auto}
+input,button{font:inherit;padding:.45em;border:1px solid #c6d6e4;border-radius:6px}
+input[readonly]{background:#edf3f7}
+button{background:#076858;color:white;cursor:pointer;border-color:transparent}
+label{display:flex;align-items:center;gap:16px;margin:12px 0;max-width:630px;justify-content:space-between}
+label input{width:62%}
+table{border-collapse:collapse;margin-top:8px;width:100%}
+th,td{padding:7px;text-align:left;border-bottom:1px solid #dce7ef}
+td input{width:100%;min-width:60px;box-sizing:border-box}
+td:first-child input{min-width:165px}
+th{background:#e6f2fb;font-size:13px}h3{margin:0 0 6px}
+</style>
+<header><b>SIMULASI DED</b>　 /　 Latihan lokal tanpa koneksi ke SIGAP</header>
+<main>
+<section id="list">
+<h2>Surat Perintah Kerja (SPK)</h2>
+<label>Search<input type="search"></label>
+<table><thead><tr><th>Nomor SPK<th>Pekerjaan<th>Lokasi<th>Status<th>Aksi</tr></thead><tbody></tbody></table>
+</section>
+<article hidden>
+<h2>Tambah DED</h2>
+<section>
+<label>Nomor SPK<input readonly id="spk"></label>
+<h3>Nomor Permohonan Instalatir</h3>
+<label>Nomor Permohonan<input></label>
+<label>Tanggal Permohonan<input type="date"></label>
+<label>Upload Dokumen<input type="file" accept=".pdf"></label>
+</section>
+<h2>Rincian Penawaran Teknis (DED)</h2>
+<div id="parts"></div>
+<section><label>Dibulatkan (Rp.)<input id="sum" readonly></label>
+<p>Simulasi memakai PPN 11% dengan pembulatan subtotal dan pajak secara terpisah. Tidak ada data yang dikirim.</p>
+<button type="button" id="save">Simpan</button>
+</section>
+</article>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+function calculate(){
+ let sum=0
+ for(const tr of document.querySelectorAll('#parts tbody tr')){
+   const v=tr.querySelector('[data-key="Volume"]').value
+   const h=tr.querySelector('[data-key="Harga (Rp.)"]').value
+   const n=Number(v)*Number(h)
+   tr.lastChild.textContent=n.toFixed(2)
+   sum+=n
+ }
+ $('#sum').value=(Math.round(sum)+Math.round(sum*11/100)).toLocaleString('id-ID',{minimumFractionDigits:2})
+}
+window.setup=doc=>{
+ $('#spk').value=doc.spk
+ const tr=$('#list tbody').insertRow()
+ for(const val of [doc.spk,doc.judul,doc.lokasi,'Belum DED'])tr.insertCell().textContent=val
+ const cell=tr.insertCell()
+ cell.innerHTML='<button type="button">...</button><button hidden type="button">Input DED</button>'
+ cell.firstChild.onclick=()=>cell.lastChild.hidden=false
+ cell.lastChild.onclick=()=>{$('#list').hidden=true;$('article').hidden=false}
+ tr.hidden=true
+ $('input[type=search]').oninput=e=>tr.hidden=!doc.spk.includes(e.target.value)
+ const titles=['Pekerjaan Persiapan','Pengadaan Pipa dan Accessories','Pekerjaan Galian dan Pemasangan Pipa','Pekerjaan Pemasangan Accessories Pipa','Pekerjaan Pembongkaran dan Perbaikan']
+ for(const key of Object.keys(doc.groups)){
+   const box=document.createElement('section')
+   const cols=['Uraian Pekerjaan',...(key==='A'?[]:['Diameter','Spesifikasi']),'Satuan','Volume','Harga (Rp.)']
+   box.innerHTML='<h3>'+key+'. '+titles[Number(key[1]||0)]+'</h3><button type="button">+ Tambah</button><table><thead><tr>'+[...cols,'Jumlah Biaya'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody></tbody></table>'
+   $('#parts').append(box)
+   const add=()=>{
+     const row=box.querySelector('tbody').insertRow()
+     for(const col of cols){
+       const el=document.createElement('input')
+       el.dataset.key=col
+       if(['Volume','Harga (Rp.)'].includes(col)){el.type='number';el.step='any';el.value=0}
+       el.oninput=calculate
+       row.insertCell().append(el)
+     }
+     row.insertCell().textContent='0'
+   }
+   box.querySelector('button').onclick=add
+   add()
+ }
+ $('#save').onclick=()=>{$('article').hidden=true;$('main').innerHTML='<section id="demo-saved">Simulasi selesai. Tidak ada data yang dikirim.</section>'}
+}
+</script></html>

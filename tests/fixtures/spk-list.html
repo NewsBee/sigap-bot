@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>SIGAP | Daftar Surat Undangan Pekerjaan</title>
+<style>.dropdown-menu{display:none}.dropdown-menu.show{display:block}td,th{padding:8px}</style>
+<!-- Structural fixture from the supplied HTML; no account or job data retained. -->
+<form>
+  <input type="text" data-column="1" class="search-input-text" id="tgl_spk" placeholder="Cari Tanggal SPK" readonly>
+  <input type="text" data-column="2" class="search-input-text" placeholder="Cari No. SPK">
+  <input type="text" data-column="3" class="search-input-text" placeholder="Cari Pekerjaan">
+  <input type="text" data-column="4" class="search-input-text" placeholder="Cari Lokasi Pekerjaan">
+</form>
+<table id="myTable"><thead><tr>
+  <th>ID</th><th>Tanggal SPK</th><th>Nomor SPK</th><th>Nama Pekerjaan</th><th>Lokasi Pekerjaan</th><th>Pengawas Lapangan</th><th>Tanggal Verif</th><th>Status</th><th>Aksi</th>
+</tr></thead><tbody></tbody></table>
+<script src="/jquery.js"></script>
+<script src="/datatables.js"></script>
+<script>
+window.startTable=options=>{
+  $.fn.dataTable.ext.errMode='none'
+  const table=$('#myTable').DataTable({
+    sDom:'ltipr',processing:true,serverSide:true,order:[],pageLength:2,
+    ajax:{url:'/sigap/instalatir/daftar_spk_list',type:'POST'},
+    drawCallback(){
+      // Responsive hides cells with CSS but retains them in each parent row.
+      for(const row of document.querySelectorAll('#myTable tr')){
+        for(const i of [3,6,7])if(row.cells[i])row.cells[i].style.display='none'
+      }
+    },...options
+  })
+  $('.search-input-text').on('keyup change',function(){table.columns(this.dataset.column).search(this.value).draw()})
+  document.getElementById('tgl_spk')._flatpickr={clear(trigger){
+    document.getElementById('tgl_spk').value=''
+    if(trigger)throw Error('Date reset should not issue a second search')
+  }}
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('[data-bs-toggle=dropdown]')
+    if(button)button.nextElementSibling.classList.toggle('show')
+  })
+}
+</script>
+</html>

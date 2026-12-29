@@ -1,0 +1,10 @@
+{
+  "search": "input[type=search]:visible, .dataTables_filter input:visible, .dt-search input:visible",
+  "nomor": "",
+  "tanggal": "",
+  "file": "",
+  "total": "",
+  "dateFormat": "DD-MM-YYYY",
+  "tables": {},
+  "add": {}
+}

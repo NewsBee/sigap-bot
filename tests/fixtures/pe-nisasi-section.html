@@ -1,0 +1,175 @@
+<div class="pekerjaan-block border p-5 mb-5 mt-5" data-kode="c" id="block_c" style="background-color: #e8f5e9; border-radius: 10px;">
+				<input type="hidden" name="pekerjaan_kode[]" value="C">
+
+				<div class="row mb-5">
+					<div class="col-lg-10">
+						<div class="input-group">
+							<span class="input-group-text font-weight-bold">C.</span>
+							<input type="text" class="form-control" name="pekerjaan_judul[]" placeholder="Nama Pekerjaan (Contoh: Pekerjaan Perbaikan Pipa di Jl. Apel)" required="">
+						</div>
+					</div>
+					<div class="col-lg-2 text-end">
+						<button type="button" class="btn btn-danger btn-sm btn_hapus_pekerjaan" data-kode="c"><i class="nav-icon la la-trash"></i> Hapus Bagian C</button>
+					</div>
+				</div>
+
+				<div class="col-12">
+					<h6 class="mb-2 mt-2 ml-5">C1. PENGADAAN PIPA &amp; ACCESSORIES</h6>
+					<input type="hidden" name="log_c1" value="C1">
+					<button type="button" class="btn btn-primary btn-sm btn_addmore_c mb-3 ml-5" data-sub="1"><i class="nav-icon la la-plus"></i> Tambah</button>
+					<button type="button" class="btn btn-danger btn-sm btn_delete_c mb-3" data-sub="1"><i class="nav-icon la la-trash"></i> Hapus</button>
+				</div>
+				<div class="table-responsive">
+					<table class="table table-bordered table-hover mb-10 tabel-dinamis" style="background-color: #ffffff;" id="tabel_c1">
+						<thead class="text-center bg-light fw-bold text-uppercase">
+							<tr>
+								<th class="table-checkbox"><input type="checkbox" class="group-checkable-c1" data-set="#tabel_c1 .checkboxes"></th>
+								<th>Uraian Pekerjaan</th>
+								<th width="10%">Diameter</th>
+								<th width="10%">Spesifikasi</th>
+								<th width="10%">Satuan</th>
+								<th width="8%">Volume</th>
+								<th width="10%">Harga (Rp.)</th>
+								<th width="10%">Jumlah Biaya (Rp.)</th>
+								<th width="12%">Keterangan</th>
+							</tr>
+						</thead>
+						<tbody class="text-center">
+							<tr>
+								<td><input type="checkbox" class="checkboxes case" value="1"></td>
+								<td><input type="text" name="c1_uraian[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c1_diameter[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c1_spesifikasi[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c1_satuan[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c1_volume[]" autocomplete="off" class="form-control input-sm" value="0"></td>
+								<td><input type="text" name="c1_harga[]" autocomplete="off" class="form-control input-sm" value="0" style="text-align: right !important;"></td>
+								<td><input type="text" name="c1_jumlah[]" class="form-control input-sm form-control-solid" style="text-align: right !important;" readonly=""></td>
+								<td><input type="text" name="c1_keterangan[]" class="form-control input-sm" value=""></td>
+							</tr>
+							<tr>
+								<td colspan="7" class="text-right"><strong>TOTAL</strong></td>
+								<td class="c1_total"><input type="text" name="c1_total" class="form-control input-sm form-control-solid" id="c1_total" style="text-align: right !important;" readonly=""></td>
+								<td></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="col-12">
+					<h6 class="mb-2 mt-2 ml-5">C2. PEKERJAAN GALIAN &amp; PEMASANGAN PIPA</h6>
+					<input type="hidden" name="log_c2" value="C2">
+					<button type="button" class="btn btn-primary btn-sm btn_addmore_c mb-3 ml-5" data-sub="2"><i class="nav-icon la la-plus"></i> Tambah</button>
+					<button type="button" class="btn btn-danger btn-sm btn_delete_c mb-3" data-sub="2"><i class="nav-icon la la-trash"></i> Hapus</button>
+				</div>
+				<div class="table-responsive">
+					<table class="table table-bordered table-hover mb-10 tabel-dinamis" style="background-color: #ffffff;" id="tabel_c2">
+						<thead class="text-center bg-light fw-bold text-uppercase">
+							<tr>
+								<th class="table-checkbox"><input type="checkbox" class="group-checkable-c2" data-set="#tabel_c2 .checkboxes"></th>
+								<th>Uraian Pekerjaan</th>
+								<th width="10%">Diameter</th>
+								<th width="10%">Spesifikasi</th>
+								<th width="10%">Satuan</th>
+								<th width="10%">Volume</th>
+								<th width="10%">Harga (Rp.)</th>
+								<th width="10%">Jumlah Biaya (Rp.)</th>
+							</tr>
+						</thead>
+						<tbody class="text-center">
+							<tr>
+								<td><input type="checkbox" class="checkboxes case" value="1"></td>
+								<td><input type="text" name="c2_uraian[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c2_diameter[]" class="form-control input-sm"></td>
+								<td><input type="text" name="c2_spesifikasi[]" class="form-control input-sm"></td>
+								<td><input type="text" name="c2_satuan[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c2_volume[]" autocomplete="off" class="form-control input-sm" value="0"></td>
+								<td><input type="text" name="c2_harga[]" autocomplete="off" class="form-control input-sm" value="0" style="text-align: right !important;"></td>
+								<td><input type="text" name="c2_jumlah[]" class="form-control input-sm form-control-solid" style="text-align: right !important;" readonly=""></td>
+							</tr>
+							<tr>
+								<td colspan="7" class="text-right"><strong>TOTAL</strong></td>
+								<td class="c2_total"><input type="text" name="c2_total" class="form-control input-sm form-control-solid" id="c2_total" style="text-align: right !important;" readonly=""></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="col-12">
+					<h6 class="mb-2 mt-2 ml-5">C3. PEKERJAAN PEMASANGAN ACCESSORIES PIPA</h6>
+					<input type="hidden" name="log_c3" value="C3">
+					<button type="button" class="btn btn-primary btn-sm btn_addmore_c mb-3 ml-5" data-sub="3"><i class="nav-icon la la-plus"></i> Tambah</button>
+					<button type="button" class="btn btn-danger btn-sm btn_delete_c mb-3" data-sub="3"><i class="nav-icon la la-trash"></i> Hapus</button>
+				</div>
+				<div class="table-responsive">
+					<table class="table table-bordered table-hover mb-10 tabel-dinamis" style="background-color: #ffffff;" id="tabel_c3">
+						<thead class="text-center bg-light fw-bold text-uppercase">
+							<tr>
+								<th class="table-checkbox"><input type="checkbox" class="group-checkable-c3" data-set="#tabel_c3 .checkboxes"></th>
+								<th>Uraian Pekerjaan</th>
+								<th width="10%">Diameter</th>
+								<th width="10%">Spesifikasi</th>
+								<th width="10%">Satuan</th>
+								<th width="10%">Volume</th>
+								<th width="10%">Harga (Rp.)</th>
+								<th width="10%">Jumlah Biaya (Rp.)</th>
+							</tr>
+						</thead>
+						<tbody class="text-center">
+							<tr>
+								<td><input type="checkbox" class="checkboxes case" value="1"></td>
+								<td><input type="text" name="c3_uraian[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c3_diameter[]" class="form-control input-sm"></td>
+								<td><input type="text" name="c3_spesifikasi[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c3_satuan[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c3_volume[]" autocomplete="off" class="form-control input-sm" value="0"></td>
+								<td><input type="text" name="c3_harga[]" autocomplete="off" class="form-control input-sm" value="0" style="text-align: right !important;"></td>
+								<td><input type="text" name="c3_jumlah[]" class="form-control input-sm form-control-solid" style="text-align: right !important;" readonly=""></td>
+							</tr>
+							<tr>
+								<td colspan="7" class="text-right"><strong>TOTAL</strong></td>
+								<td class="c3_total"><input type="text" name="c3_total" class="form-control input-sm form-control-solid" id="c3_total" style="text-align: right !important;" readonly=""></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="col-12">
+					<h6 class="mb-2 mt-2 ml-5">C4. PEKERJAAN PEMBONGKARAN DAN PERBAIKAN</h6>
+					<input type="hidden" name="log_c4" value="C4">
+					<button type="button" class="btn btn-primary btn-sm btn_addmore_c mb-3 ml-5" data-sub="4"><i class="nav-icon la la-plus"></i> Tambah</button>
+					<button type="button" class="btn btn-danger btn-sm btn_delete_c mb-3" data-sub="4"><i class="nav-icon la la-trash"></i> Hapus</button>
+				</div>
+				<div class="table-responsive">
+					<table class="table table-bordered table-hover mb-10 tabel-dinamis" style="background-color: #ffffff;" id="tabel_c4">
+						<thead class="text-center bg-light fw-bold text-uppercase">
+							<tr>
+								<th class="table-checkbox"><input type="checkbox" class="group-checkable-c4" data-set="#tabel_c4 .checkboxes"></th>
+								<th>Uraian Pekerjaan</th>
+								<th width="10%">Diameter</th>
+								<th width="10%">Spesifikasi</th>
+								<th width="10%">Satuan</th>
+								<th width="10%">Volume</th>
+								<th width="10%">Harga (Rp.)</th>
+								<th width="10%">Jumlah Biaya (Rp.)</th>
+							</tr>
+						</thead>
+						<tbody class="text-center">
+							<tr>
+								<td><input type="checkbox" class="checkboxes case" value="1"></td>
+								<td><input type="text" name="c4_uraian[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c4_diameter[]" class="form-control input-sm"></td>
+								<td><input type="text" name="c4_spesifikasi[]" class="form-control input-sm"></td>
+								<td><input type="text" name="c4_satuan[]" class="form-control input-sm" value=""></td>
+								<td><input type="text" name="c4_volume[]" autocomplete="off" class="form-control input-sm" value="0"></td>
+								<td><input type="text" name="c4_harga[]" autocomplete="off" class="form-control input-sm" value="0" style="text-align: right !important;"></td>
+								<td><input type="text" name="c4_jumlah[]" class="form-control input-sm form-control-solid" style="text-align: right !important;" readonly=""></td>
+							</tr>
+							<tr>
+								<td colspan="7" class="text-right"><strong>TOTAL</strong></td>
+								<td class="c4_total"><input type="text" name="c4_total" class="form-control input-sm form-control-solid" id="c4_total" style="text-align: right !important;" readonly=""></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+			</div>

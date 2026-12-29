@@ -1,0 +1,193 @@
+SIGAP BOT DED   |   Windows   |   v1.2.0
+
+Pembaruan dari versi lama
+Salin main.cjs, config.json, package.json, package-lock.json, file .bat,
+folder src dan tests ke folder program lama. Pilih Replace. Jangan pindahkan
+folder input atau hasil. Jalankan instal.bat untuk melengkapi dependensi.
+Jika memakai folder baru, ikuti langkah instalasi di bawah.
+
+DAFTAR SPK BELUM DED DAN BELUM VERIF
+- Untuk Belum DED, buka spk-belum-ded.bat atau jalankan npm run belum-ded.
+  Untuk login dengan akun lain, buka spk-belum-ded-akun-lain.bat.
+- Buka spk-belum-verif.bat atau jalankan npm run belum-verif.
+  Untuk login dengan akun lain, buka spk-belum-verif-akun-lain.bat.
+- Setelah login, bot mengosongkan filter dan membaca seluruh halaman daftar
+  SPK. Biarkan tabel sampai proses selesai. Setiap skrip mengambil status
+  sesuai namanya. Belum Verif juga mencakup Belum Verifikasi.
+  Bot tidak mengisi DED atau mengunduh PDF.
+- Jika pemuatan halaman terganggu, bot mencoba ulang halaman tersebut
+  maksimal tiga kali. Tunggu sampai folder hasil muncul di terminal.
+  Jika sesi login berakhir, jalankan ulang dan login kembali.
+- Hasil disimpan di folder baru dalam spk-belum-ded atau spk-belum-verif.
+  Buka daftar.csv untuk rincian atau nomor-spk.txt untuk nomor SPK saja.
+  Jika tidak ada yang cocok, CSV hanya berisi judul kolom dan TXT kosong.
+
+DAFTAR DAN UNDUHAN PDF PEKERJAAN SUDAH VERIF
+- Untuk berganti akun, buka daftar-pdf-akun-lain.bat dan login di jendela
+  baru. Bot memakai sesi sementara dan membaca daftar SPK akun yang baru
+  kamu pilih. Setelah jendela ditutup, sesi ini tidak disimpan di profil bot.
+  Hasil terdahulu tetap berada di folder masing-masing.
+- Buka daftar-pdf.bat atau jalankan npm run list-pdf. Login di Chromium
+  jika diminta. Bila profil utama sedang dipakai, jendela ini menggunakan
+  profil terpisah di %LOCALAPPDATA%\SIGAP-Bot\profile-daftar-pdf.
+- Bot mengosongkan filter pencarian dan membaca semua halaman daftar SPK.
+  Biarkan urutan, filter dan halaman tetap selama proses berlangsung.
+  Untuk Sudah Verif atau Sudah Verifikasi, bot membuka Detail DED dan
+  mencocokkan nomor SPK dengan jendela detail sebelum menyalin URL PDF.
+  Setelah seluruh halaman terbaca, bot mengunduh tiap tautan unik memakai
+  sesi SIGAP yang sama. Biarkan Chromium terbuka hingga laporan selesai.
+- Setiap proses membuat subfolder baru dalam daftar-pdf. Daftar CSV
+  (daftar.csv) berisi identitas SPK, nomor DED, tautan, kendala dan lokasi
+  file di subfolder pdf. Nama PDF memuat nomor urut, SPK dan lokasi pekerjaan.
+  tautan.txt memuat satu URL unik tiap baris. Beberapa SPK dengan tautan
+  identik akan merujuk ke satu file yang sama.
+- Hasil tersimpan bertahap. selesai.txt muncul setelah seluruh daftar
+  diperiksa. Jika belum ada, hasil mungkin baru sebagian. Lihat kolom Kendala
+  untuk SPK tanpa tautan, detail yang tidak cocok atau unduhan gagal.
+- Untuk mengunduh ulang dari daftar.csv asli tanpa menelusuri ulang tabel,
+  jalankan perintah berikut dari folder bot. Ganti NAMA_FOLDER sesuai hasil.
+  node main.cjs --list-pdf "daftar-pdf\NAMA_FOLDER\daftar.csv"
+  Hasilnya masuk ke folder baru. Daftar sumber tetap tersedia.
+- Mode ini tidak memerlukan PDF di input. Tidak ada pengisian DED, penyimpanan
+  formulir, pemindahan PDF antrean, atau ekstraksi foto.
+
+FORMULIR SIGAP
+- Pakai jalankan.bat untuk antrean otomatis. Hanya proses SPK Belum DED.
+- Setelah login, bot membuka /instalatir/daftar_spk dan mencari nomor SPK
+  dari setiap PDF di kolom Cari No. SPK (data-column=2). Filter tanggal,
+  pekerjaan, dan lokasi lama dibersihkan supaya hasil tidak tersembunyi.
+  Bot menunggu hasil server selesai, lalu memeriksa seluruh halaman hasil.
+  Jika nomor lengkap tidak ditemukan, bot mencoba akhiran nomor/tahun.
+  Nomor lengkap, nama pekerjaan, lokasi, dan status tetap harus cocok.
+  Kolom tersembunyi pada tampilan responsif ikut dibaca. SPK ganda ditahan.
+- Bot membuka menu Input DED melalui formulir POST milik baris yang cocok
+  dan memeriksa id_hash terhadap ID baris. Setelah pemeriksaan dan Simpan,
+  antrean kembali ke daftar SPK untuk mencari dokumen berikutnya.
+- Bila pencarian atau menu SPK tidak terdeteksi, gunakan pilih-spk-manual.bat
+  dengan satu PDF saja di input. Dalam tab yang dibuka bot, login lalu pilih
+  sendiri SPK berstatus Belum DED dan buka Input DED. Ketik ISI di terminal.
+  Mode ini mengandalkan kamu untuk memeriksa status awal. Nomor SPK, nama
+  dan lokasi tetap divalidasi. Simpan tetap harus diklik sendiri di situs.
+- Rincian mengikuti isi masing-masing PDF. Bagian A boleh memiliki jumlah
+  baris bawaan yang berbeda. Bot mengganti isi awal bagian A pada formulir
+  Tambah DED dengan baris dari PDF, termasuk mengurangi baris yang berlebih.
+  SPK dari divisi lain hanya dibaca untuk pemeriksaan. Gunakan formulir baru.
+  Jika terdeteksi perubahan manual sebelum pengisian, bot berhenti.
+- Baris berulang disalin sesuai urutan PDF dalam setiap subbagian. Satu baris
+  kosong bernilai nol dapat tetap terlihat pada subbagian yang tidak dipakai.
+  Setelah panel pemeriksaan terlihat, kamu boleh mengedit, menambah, atau
+  menghapus baris melalui kontrol SIGAP. Bot tidak mengisi ulang draf itu.
+  Panel memantau total SIGAP setelah perubahan. Tinjau ulang tiap item karena
+  dua rincian yang berbeda dapat menghasilkan total sama. Klik Simpan sendiri.
+- Judul bagian B, C, dst diambil dari PDF. Kolom Pekerjaan di rekap diisi
+  nama pekerjaan lengkap dari SPK pada formulir SIGAP, setelah dicocokkan
+  dengan PDF. Periksa sebelum menyimpan.
+- Jika BOQ mempunyai bagian C (misalnya PE-Nisasi), bot menekan Tambah
+  Pekerjaan dan mengisi C1-C4 sesuai nomor subbagian PDF. C kosong yang
+  sudah tersedia dipakai tanpa ditambah ulang. Bagian C hanya dibuat bila
+  tercantum di BOQ, bukan berdasarkan kata PE-Nisasi pada nama SPK saja.
+  Contoh: lima material C1 harga nol tetap diisi; jasa di C2 tetap masuk C2
+  walaupun label bawaan C2 pada SIGAP menyebut galian/pemasangan pipa.
+  PDF contoh ada di contoh/BOQ-Contoh-PE-Nisasi.pdf. Ini bahan uji,
+  bukan dokumen pengajuan; rincian A dan B merupakan data contoh.
+  Buat ulang dengan node scripts/generate-pe-nisasi-example.cjs.
+- Data pecahan dikirim dengan koma. SIGAP membulatkan subtotal dan PPN
+  secara terpisah. Jika hasil tidak sama dengan dokumen, periksa angka
+  bersama pihak terkait sebelum menyimpan. Bot tidak mengubah harga untuk
+  mengejar total tertentu. Pada contoh XI-406 hasil hitung situs diperkirakan
+  Rp552.554 sedangkan PDF Rp552.553. Tombol Simpan tetap bisa kamu gunakan.
+- simulasi.bat memakai formulir contoh sederhana, bukan halaman produksi.
+  Versi asli menggunakan nama input dari HTML SIGAP dan pemilih tanggal situs.
+
+Bot langsung membuka https://apps.tirtakhatulistiwa.com/sigap
+Login dan Simpan dilakukan oleh pengguna. Tidak ada server localhost.
+
+MULAI
+1. Ekstrak ZIP sepenuhnya ke folder yang bisa ditulis. Contoh D:\SIGAP-Bot.
+2. Pasang Node.js 24 LTS dari https://nodejs.org/ jika belum tersedia.
+3. Klik dua kali instal.bat. Perlu internet untuk mengunduh paket dan Chromium.
+4. Masukkan SALINAN PDF ke input. Mulai dari satu PDF, maksimal 20 MB.
+5. Buka cek-pdf.bat untuk melihat nomor SPK, permohonan, baris dan selisih.
+   Perintah ini tidak membuka browser dan tidak memindahkan PDF.
+6. Coba simulasi.bat. Formulir contoh selalu menganggap SPK Belum DED.
+   Klik Simpan di simulasi untuk mengakhiri latihan. Tidak ada kiriman ke SIGAP.
+7. Buka jalankan.bat untuk situs asli. Login di jendela Chromium yang terbuka.
+   Gunakan akun dan dokumen pekerjaan yang memang boleh kamu proses.
+8. Biarkan bot mencari SPK dan menyiapkan isian. Tunggu panel Cek DED.
+   Bandingkan nomor SPK, pekerjaan, tanggal, lampiran, semua baris, dan total.
+   Periksa juga kolom lain yang harus diisi manual seperti No. DED bila kosong.
+9. Klik Simpan sendiri jika sudah benar. Jika ada dialog konfirmasi dari SIGAP,
+   jawab sendiri. Jangan klik Simpan lagi bila hasilnya belum jelas.
+   Bot memeriksa ulang status SPK lewat tab terpisah sebelum melanjutkan.
+   Lewati PDF meninggalkan formulir tanpa menekan Simpan dan memindahkan PDF
+   ke review. Perubahan yang sudah disimpan otomatis oleh situs tidak dibatalkan.
+
+CACAT DATA YANG PERLU DIPERIKSA
+- BOQ boleh bersambung beberapa halaman berurutan, dengan judul pekerjaan,
+  lokasi, dan kepala tabel yang sama. Surat boleh berada sebelum rangkaian BOQ.
+- Selisih jumlah nominal baris terhadap subtotal tercetak maksimal Rp0,01
+  diterima sebagai peringatan pembulatan pada cek-pdf dan panel Cek DED.
+  Selisih lebih besar tetap masuk review. Bot tidak mengubah nominal PDF.
+- Nomor SPK pada surat berbeda dari nomor permohonan. Bot mencari nomor SPK.
+- Contoh XI-405/2026 pada screenshot berstatus Belum Verif. Bila status itu
+  masih sama, bot melewatkannya. Jangan menggunakan PDF itu untuk XI-404.
+- Pada PDF contoh, selisih subtotal Rp471,48 berasal dari tiga baris B2.
+  Bandingkan dengan lembar hitung asli. Bot tidak menyesuaikan harga untuk
+  memaksa total sama. Tanda strip tetap kosong atau mengikuti nol dari SIGAP.
+- Waktu memilih berkas, SIGAP mungkin sudah menerima lampiran sebelum Simpan.
+  Periksa dokumen yang masuk ke folder input sebelum membuka jalankan.bat.
+
+FOLDER HASIL MODE ASLI
+  input      antrean berikutnya, termasuk yang terhenti
+  completed  status sudah berubah setelah klik Simpan pengguna
+  skipped    status sudah pernah diproses, misalnya Belum Verif
+  review     duplikat, nomor tidak cocok, format berbeda, atau dilewati
+  failed     sebagian kegagalan jaringan atau waktu tunggu
+  logs       riwayat.jsonl dan struktur.json jika deteksi gagal
+Untuk mencoba ulang, cek dulu status SPK asli. Kembalikan hanya satu salinan
+ke input jika masih Belum DED. Berkas asal pada input berpindah saat diproses.
+Bila browser ditutup, jalankan lagi untuk memproses sisa input dari awal.
+Jangan membuka dua bot bersamaan. Jangan membagikan folder profil Chromium
+di %LOCALAPPDATA%\SIGAP-Bot\profile. Logout di SIGAP jika memakai PC bersama.
+Bot tidak meminta username atau password di terminal.
+
+BILA KOLOM TIDAK DIKENALI
+- Struktur daftar SPK mengikuti HTML yang disediakan pengguna. Pencarian
+  diuji di Chromium dengan DataTables dan respons server tiruan, tanpa
+  mengirim data ke SIGAP. Pengujian produksi setelah login belum dilakukan.
+  Uji dulu dengan satu SPK. Jangan simpan data parsial.
+- Jalankan cek-kolom.bat, login dan buka Input DED kosong secara manual.
+  Tekan Enter di terminal. Periksa logs\struktur.json sebelum membagikannya.
+  Isinya tag, tipe, penanda elemen dan judul kolom, tanpa nilai isian,
+  HTML lengkap, cookie, atau password. Tidak ada pengiriman otomatis.
+- Jika pencarian tidak terdeteksi, periksa apakah halaman SPK sudah terbuka,
+  tabel #myTable selesai dimuat, dan kolom Cari No. SPK tersedia.
+- config.json dipakai oleh simulasi. Daftar SPK asli memakai
+  src/spk-list.cjs; formulir Input DED asli memakai src/sigap.cjs.
+- Jika login berakhir ketika sedang mengisi, hentikan dan cek ulang di SIGAP.
+  Pastikan formulir kosong sebelum menjalankan ulang.
+- Jika verifikasi setelah klik belum berhasil, lihat status langsung di SIGAP.
+  Jangan mengirim ulang dokumen yang sudah tersimpan.
+
+BATAS VERSI INI
+Ekstraksi khusus PDF teks dengan surat dan rincian yang memakai tata letak
+contoh. Tidak ada OCR. Untuk judul B.1, B.2, dst yang salah nomor, bot
+memeriksa uraian dan subtotal subbagian sebelum mengoreksi kelompok.
+Periksa peringatan saat cek PDF dan sebelum menyimpan. Harga dan jumlah
+kosong pada pengadaan B.1 diterima bila subtotalnya berupa strip. Bagian
+A dan B1–B4 diuji pada tiruan dari atribut HTML yang disediakan. Bagian lanjutan memerlukan
+pola judul dan tabel serupa, serta tombol Tambah Bagian yang dikenali.
+Jika tampilan, angka, satuan, format tanggal, atau menu berbeda, bot bisa
+berhenti untuk pemeriksaan. Kesamaan total tidak menjamin semua baris benar.
+Sesi tersimpan lokal selama diizinkan SIGAP. Gunakan hanya pada PC tepercaya.
+
+PENGUJIAN PENGEMBANG
+npm test menjalankan pengujian logika, PDF di input bila tersedia, serta
+Chromium headless dengan jQuery dan DataTables lokal. Semua permintaan
+halaman tes diarahkan ke data tiruan; tidak ada akses ke SIGAP produksi.
+Jalankan instal.bat terlebih dahulu untuk memasang dependensi dan Chromium.
+Untuk berkas contoh awal, buka PowerShell dalam folder ini dan jalankan
+  $env:TEST_PDF = (Resolve-Path ".\input\ilovepdf_merged.pdf").Path
+  npm test
+Tes TEST_PDF menerima contoh XI-405 (18 baris) atau XI-406 (5 baris).
+Mode simulasi dapat dijalankan lewat npm run demo. npm start membuka SIGAP.

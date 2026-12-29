@@ -1,0 +1,612 @@
+{
+ "method": "POST",
+ "action": "https://apps.tirtakhatulistiwa.com/sigap/instalatir/tambah_ded",
+ "controls": [
+  {
+   "id": "no_spk",
+   "type": "text",
+   "name": "no_spk",
+   "readOnly": true
+  },
+  {
+   "id": "nama_pekerjaan",
+   "type": "text",
+   "name": "nama_pekerjaan",
+   "readOnly": true
+  },
+  {
+   "id": "lokasi_pekerjaan",
+   "type": "text",
+   "name": "lokasi_pekerjaan",
+   "readOnly": true
+  },
+  {
+   "id": "no_ded_instalatir",
+   "type": "text",
+   "name": "no_ded_instalatir"
+  },
+  {
+   "id": "tanggal_ded_instalatir",
+   "type": "text",
+   "name": "tanggal_ded_instalatir"
+  },
+  {
+   "id": "upload_dokumen",
+   "type": "file",
+   "name": "upload_dokumen"
+  },
+  {
+   "id": "log_a1",
+   "type": "hidden",
+   "name": "log_a1"
+  },
+  {
+   "type": "button",
+   "class": "btn btn-primary btn-sm addmore mb-3"
+  },
+  {
+   "type": "button",
+   "class": "btn btn-danger btn-sm delete mb-3"
+  },
+  {
+   "type": "checkbox",
+   "table": "sample_1",
+   "class": "group-checkable",
+   "value": ""
+  },
+  {
+   "type": "checkbox",
+   "table": "sample_1",
+   "class": "checkboxes case",
+   "value": "1"
+  },
+  {
+   "id": "a1_uraian_1",
+   "type": "text",
+   "name": "a1_uraian[]",
+   "table": "sample_1",
+   "value": "Mobilisasi Alat & Bahan"
+  },
+  {
+   "id": "a1_satuan_1",
+   "type": "text",
+   "name": "a1_satuan[]",
+   "table": "sample_1",
+   "value": "ls"
+  },
+  {
+   "id": "a1_volume_1",
+   "type": "text",
+   "name": "a1_volume[]",
+   "table": "sample_1",
+   "value": "1"
+  },
+  {
+   "id": "a1_harga_1",
+   "type": "text",
+   "name": "a1_harga[]",
+   "table": "sample_1",
+   "value": "250000"
+  },
+  {
+   "id": "a1_jumlah_1",
+   "type": "text",
+   "name": "a1_jumlah[]",
+   "readOnly": true,
+   "table": "sample_1",
+   "value": ""
+  },
+  {
+   "type": "checkbox",
+   "table": "sample_1",
+   "class": "checkboxes case",
+   "value": "2"
+  },
+  {
+   "id": "a1_uraian_2",
+   "type": "text",
+   "name": "a1_uraian[]",
+   "table": "sample_1",
+   "value": "Pompa + Genset"
+  },
+  {
+   "id": "a1_satuan_2",
+   "type": "text",
+   "name": "a1_satuan[]",
+   "table": "sample_1",
+   "value": "ls"
+  },
+  {
+   "id": "a1_volume_2",
+   "type": "text",
+   "name": "a1_volume[]",
+   "table": "sample_1",
+   "value": "1"
+  },
+  {
+   "id": "a1_harga_2",
+   "type": "text",
+   "name": "a1_harga[]",
+   "table": "sample_1",
+   "value": "100000"
+  },
+  {
+   "id": "a1_jumlah_2",
+   "type": "text",
+   "name": "a1_jumlah[]",
+   "readOnly": true,
+   "table": "sample_1",
+   "value": ""
+  },
+  {
+   "type": "checkbox",
+   "table": "sample_1",
+   "class": "checkboxes case",
+   "value": "3"
+  },
+  {
+   "id": "a1_uraian_3",
+   "type": "text",
+   "name": "a1_uraian[]",
+   "table": "sample_1",
+   "value": "Laporan & Dokumentasi"
+  },
+  {
+   "id": "a1_satuan_3",
+   "type": "text",
+   "name": "a1_satuan[]",
+   "table": "sample_1",
+   "value": "ls"
+  },
+  {
+   "id": "a1_volume_3",
+   "type": "text",
+   "name": "a1_volume[]",
+   "table": "sample_1",
+   "value": "1"
+  },
+  {
+   "id": "a1_harga_3",
+   "type": "text",
+   "name": "a1_harga[]",
+   "table": "sample_1",
+   "value": "150000"
+  },
+  {
+   "id": "a1_jumlah_3",
+   "type": "text",
+   "name": "a1_jumlah[]",
+   "readOnly": true,
+   "table": "sample_1",
+   "value": ""
+  },
+  {
+   "id": "a1_total",
+   "type": "text",
+   "name": "a1_total",
+   "readOnly": true,
+   "table": "sample_1",
+   "value": ""
+  },
+  {
+   "type": "hidden",
+   "name": "pekerjaan_kode[]",
+   "value": "B"
+  },
+  {
+   "type": "text",
+   "name": "pekerjaan_judul[]"
+  },
+  {
+   "type": "button",
+   "class": "btn btn-danger btn-sm btn_hapus_pekerjaan"
+  },
+  {
+   "type": "hidden",
+   "name": "log_b1"
+  },
+  {
+   "type": "button",
+   "data-sub": "1",
+   "class": "btn btn-primary btn-sm btn_addmore_b mb-3 ml-5"
+  },
+  {
+   "type": "button",
+   "data-sub": "1",
+   "class": "btn btn-danger btn-sm btn_delete_b mb-3"
+  },
+  {
+   "type": "checkbox",
+   "table": "tabel_b1",
+   "class": "group-checkable-b1",
+   "value": ""
+  },
+  {
+   "type": "checkbox",
+   "table": "tabel_b1",
+   "class": "checkboxes case",
+   "value": "1"
+  },
+  {
+   "type": "text",
+   "name": "b1_uraian[]",
+   "table": "tabel_b1",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b1_diameter[]",
+   "table": "tabel_b1",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b1_spesifikasi[]",
+   "table": "tabel_b1",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b1_satuan[]",
+   "table": "tabel_b1",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b1_volume[]",
+   "table": "tabel_b1",
+   "value": "0"
+  },
+  {
+   "type": "text",
+   "name": "b1_harga[]",
+   "table": "tabel_b1",
+   "value": "0"
+  },
+  {
+   "type": "text",
+   "name": "b1_jumlah[]",
+   "readOnly": true,
+   "table": "tabel_b1",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b1_keterangan[]",
+   "table": "tabel_b1",
+   "value": ""
+  },
+  {
+   "id": "b1_total",
+   "type": "text",
+   "name": "b1_total",
+   "readOnly": true,
+   "table": "tabel_b1",
+   "value": ""
+  },
+  {
+   "type": "hidden",
+   "name": "log_b2"
+  },
+  {
+   "type": "button",
+   "data-sub": "2",
+   "class": "btn btn-primary btn-sm btn_addmore_b mb-3 ml-5"
+  },
+  {
+   "type": "button",
+   "data-sub": "2",
+   "class": "btn btn-danger btn-sm btn_delete_b mb-3"
+  },
+  {
+   "type": "checkbox",
+   "table": "tabel_b2",
+   "class": "group-checkable-b2",
+   "value": ""
+  },
+  {
+   "type": "checkbox",
+   "table": "tabel_b2",
+   "class": "checkboxes case",
+   "value": "1"
+  },
+  {
+   "type": "text",
+   "name": "b2_uraian[]",
+   "table": "tabel_b2",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b2_diameter[]",
+   "table": "tabel_b2",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b2_spesifikasi[]",
+   "table": "tabel_b2",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b2_satuan[]",
+   "table": "tabel_b2",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b2_volume[]",
+   "table": "tabel_b2",
+   "value": "0"
+  },
+  {
+   "type": "text",
+   "name": "b2_harga[]",
+   "table": "tabel_b2",
+   "value": "0"
+  },
+  {
+   "type": "text",
+   "name": "b2_jumlah[]",
+   "readOnly": true,
+   "table": "tabel_b2",
+   "value": ""
+  },
+  {
+   "id": "b2_total",
+   "type": "text",
+   "name": "b2_total",
+   "readOnly": true,
+   "table": "tabel_b2",
+   "value": ""
+  },
+  {
+   "type": "hidden",
+   "name": "log_b3"
+  },
+  {
+   "type": "button",
+   "data-sub": "3",
+   "class": "btn btn-primary btn-sm btn_addmore_b mb-3 ml-5"
+  },
+  {
+   "type": "button",
+   "data-sub": "3",
+   "class": "btn btn-danger btn-sm btn_delete_b mb-3"
+  },
+  {
+   "type": "checkbox",
+   "table": "tabel_b3",
+   "class": "group-checkable-b3",
+   "value": ""
+  },
+  {
+   "type": "checkbox",
+   "table": "tabel_b3",
+   "class": "checkboxes case",
+   "value": "1"
+  },
+  {
+   "type": "text",
+   "name": "b3_uraian[]",
+   "table": "tabel_b3",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b3_diameter[]",
+   "table": "tabel_b3",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b3_spesifikasi[]",
+   "table": "tabel_b3",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b3_satuan[]",
+   "table": "tabel_b3",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b3_volume[]",
+   "table": "tabel_b3",
+   "value": "0"
+  },
+  {
+   "type": "text",
+   "name": "b3_harga[]",
+   "table": "tabel_b3",
+   "value": "0"
+  },
+  {
+   "type": "text",
+   "name": "b3_jumlah[]",
+   "readOnly": true,
+   "table": "tabel_b3",
+   "value": ""
+  },
+  {
+   "id": "b3_total",
+   "type": "text",
+   "name": "b3_total",
+   "readOnly": true,
+   "table": "tabel_b3",
+   "value": ""
+  },
+  {
+   "type": "hidden",
+   "name": "log_b4"
+  },
+  {
+   "type": "button",
+   "data-sub": "4",
+   "class": "btn btn-primary btn-sm btn_addmore_b mb-3 ml-5"
+  },
+  {
+   "type": "button",
+   "data-sub": "4",
+   "class": "btn btn-danger btn-sm btn_delete_b mb-3"
+  },
+  {
+   "type": "checkbox",
+   "table": "tabel_b4",
+   "class": "group-checkable-b4",
+   "value": ""
+  },
+  {
+   "type": "checkbox",
+   "table": "tabel_b4",
+   "class": "checkboxes case",
+   "value": "1"
+  },
+  {
+   "type": "text",
+   "name": "b4_uraian[]",
+   "table": "tabel_b4",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b4_diameter[]",
+   "table": "tabel_b4",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b4_spesifikasi[]",
+   "table": "tabel_b4",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b4_satuan[]",
+   "table": "tabel_b4",
+   "value": ""
+  },
+  {
+   "type": "text",
+   "name": "b4_volume[]",
+   "table": "tabel_b4",
+   "value": "0"
+  },
+  {
+   "type": "text",
+   "name": "b4_harga[]",
+   "table": "tabel_b4",
+   "value": "0"
+  },
+  {
+   "type": "text",
+   "name": "b4_jumlah[]",
+   "readOnly": true,
+   "table": "tabel_b4",
+   "value": ""
+  },
+  {
+   "id": "b4_total",
+   "type": "text",
+   "name": "b4_total",
+   "readOnly": true,
+   "table": "tabel_b4",
+   "value": ""
+  },
+  {
+   "id": "btn_tambah_pekerjaan",
+   "type": "button",
+   "class": "btn btn-success btn-sm mb-3"
+  },
+  {
+   "id": "no_ded",
+   "type": "text",
+   "name": "no_ded",
+   "readOnly": true
+  },
+  {
+   "id": "pekerjaan",
+   "type": "text",
+   "name": "pekerjaan"
+  },
+  {
+   "id": "total_biaya_a",
+   "type": "text",
+   "name": "total_biaya_a",
+   "readOnly": true
+  },
+  {
+   "id": "total_biaya_b",
+   "type": "text",
+   "name": "total_biaya_b",
+   "readOnly": true
+  },
+  {
+   "id": "total_seluruh",
+   "type": "text",
+   "name": "total_seluruh",
+   "readOnly": true
+  },
+  {
+   "id": "total_biaya_upah",
+   "type": "hidden",
+   "name": "total_biaya_upah",
+   "readOnly": true
+  },
+  {
+   "id": "ppn",
+   "type": "text",
+   "name": "ppn",
+   "readOnly": true,
+   "value": "11"
+  },
+  {
+   "id": "ppn_harga",
+   "type": "text",
+   "name": "ppn_harga",
+   "readOnly": true
+  },
+  {
+   "id": "ppn_harga_upah",
+   "type": "hidden",
+   "name": "ppn_harga_upah",
+   "readOnly": true
+  },
+  {
+   "id": "total_akhir",
+   "type": "text",
+   "name": "total_akhir",
+   "readOnly": true
+  },
+  {
+   "id": "total_akhir_upah",
+   "type": "hidden",
+   "name": "total_akhir_upah",
+   "readOnly": true
+  },
+  {
+   "id": "total_pembulatan",
+   "type": "text",
+   "name": "total_pembulatan",
+   "readOnly": true
+  },
+  {
+   "id": "total_pembulatan_upah",
+   "type": "hidden",
+   "name": "total_pembulatan_upah",
+   "readOnly": true
+  },
+  {
+   "id": "submit",
+   "type": "submit",
+   "name": "submit",
+   "class": "btn btn-success mr-2"
+  },
+  {
+   "type": "button",
+   "class": "btn btn-secondary"
+  }
+ ]
+}
